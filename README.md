@@ -32,6 +32,12 @@ Stack Docker Compose para implantar [Paperclip](https://github.com/paperclipai/p
 
 4. Faça o deploy. O serviço `paperclip` aguarda o `postgres` ficar saudável antes de subir.
 
+Na **primeira inicialização**, o container roda `paperclipai onboard --yes` automaticamente (lê as variáveis de ambiente) e cria `/paperclip/instances/default/config.json` no volume persistente. Depois disso, o servidor sobe direto — como na imagem oficial.
+
+### Primeiro admin
+
+Em modo `authenticated`, após o deploy verifique os logs do container. O Paperclip pode exibir uma URL de **board claim** para promover o primeiro usuário a admin. Acesse essa URL após criar sua conta.
+
 ### Gerar segredos
 
 ```bash
@@ -59,7 +65,7 @@ A aplicação escuta em `http://localhost:3100` quando a porta for publicada man
 .
 ├── docker-compose.yml   # Serviços paperclip + postgres
 ├── Dockerfile           # Extensão da imagem oficial com Cursor CLI
-├── start-paperclip.sh   # Entrypoint: verifica agent e inicia Paperclip
+├── start-paperclip.sh   # Entrypoint: onboard automático + servidor
 ├── .env.example         # Template de variáveis de ambiente
 ├── LICENSE              # MIT
 └── README.md
