@@ -32,7 +32,7 @@ Stack Docker Compose para implantar [Paperclip](https://github.com/paperclipai/p
 
 4. Faça o deploy. O serviço `paperclip` aguarda o `postgres` ficar saudável antes de subir.
 
-Na **primeira inicialização**, o container roda `paperclipai onboard --yes` automaticamente (lê as variáveis de ambiente) e cria `/paperclip/instances/default/config.json` no volume persistente. Depois disso, o servidor sobe direto — como na imagem oficial.
+Na **primeira inicialização**, o container gera `/paperclip/instances/default/config.json` a partir das variáveis de ambiente (modo `authenticated`, Postgres externo, URL pública explícita). Configs antigos criados por `onboard --yes` com `local_trusted` são detectados e regenerados automaticamente.
 
 ### Primeiro admin
 
